@@ -1,5 +1,5 @@
 """Catalog Service — Product listing and search API."""
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 
 app = FastAPI(title="Catalog Service", version="1.0.0")
 
@@ -20,7 +20,7 @@ async def health():
 
 
 @app.get("/products")
-async def list_products(category: str = None, limit: int = 20, offset: int = 0):
+async def list_products(category: str | None = None, limit: int = Query(20, ge=1), offset: int = Query(0, ge=0)):
     filtered = [p for p in PRODUCTS if not category or p["category"] == category]
     return {"products": filtered[offset:offset + limit], "total": len(filtered)}
 

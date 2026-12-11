@@ -13,15 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
-      - name: Validate Terraform modules
+      - name: Validate Terraform environment
+        working-directory: terraform/environments/us-east-1
         run: |
-          for dir in terraform/modules/*/; do
-            echo "=== Validating $dir ==="
-            cd "$dir"
-            terraform init -backend=false
-            terraform validate
-            cd "$GITHUB_WORKSPACE"
-          done
+          terraform init -backend=false -input=false
+          terraform validate
 
   kubernetes-lint:
     name: Kubernetes Lint
