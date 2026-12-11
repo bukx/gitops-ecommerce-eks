@@ -65,3 +65,8 @@ The CI workflow builds and publishes the catalog service to ECR on changes under
 Set that image in the Kustomize configuration tracked by Argo CD to roll it out.
 - end-to-end platform engineering across CI, IaC, and runtime operations
 - practical architecture for a resilient multi-service application
+
+
+## Optional ECR publishing
+
+CI builds the catalog image on `main` even when AWS is unconfigured. To enable publishing, set the `AWS_DEPLOY_ROLE_ARN` Actions secret to an OIDC role that trusts this repository’s `main` branch and can push to the `catalog-service` ECR repository. Set the `AWS_REGION` Actions variable if the repository is outside `us-east-1`. Run the CI workflow manually from `main` to publish after configuring AWS.
