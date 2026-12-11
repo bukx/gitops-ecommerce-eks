@@ -63,8 +63,9 @@ git push origin main
 - GitOps-driven Kubernetes delivery on AWS
 - stable service mesh routing
 
-The CI workflow builds and publishes the catalog service to ECR on changes under
-`services/` on `main`. It records the commit-tagged image in the job summary.
+The CI workflow builds the catalog image when `services/` or
+`.github/workflows/ci.yml` changes on `main`. When ECR publishing is enabled,
+CI records the commit-tagged image in the job summary.
 Set that image in the Kustomize configuration tracked by Argo CD to roll it out.
 - end-to-end platform engineering across CI, IaC, and runtime operations
 - practical architecture for a resilient multi-service application
