@@ -23,7 +23,7 @@ This is one of the strongest portfolio repos because it combines several importa
 - **Packaging:** Docker images are built from the microservices in `services/`
 - **Delivery:** GitHub Actions builds and publishes artifacts
 - **GitOps:** Argo CD synchronizes Kubernetes state from Git
-- **Traffic control:** Istio handles service mesh policy and canary release patterns
+- **Traffic control:** Istio routes catalog traffic to the stable deployment.
 - **Resilience:** Route 53 supports DNS-based regional failover
 
 ## Quick start
@@ -58,6 +58,10 @@ git push origin main
 ## What this demonstrates
 
 - GitOps-driven Kubernetes delivery on AWS
-- service mesh-based canary rollout patterns
+- stable service mesh routing
+
+The CI workflow builds and publishes the catalog service to ECR on changes under
+`services/` on `main`. It records the commit-tagged image in the job summary.
+Set that image in the Kustomize configuration tracked by Argo CD to roll it out.
 - end-to-end platform engineering across CI, IaC, and runtime operations
 - practical architecture for a resilient multi-service application
