@@ -1,5 +1,8 @@
 # GitOps E-Commerce Platform on EKS
 
+[![Catalog CI](https://github.com/bukx/gitops-ecommerce-eks/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/bukx/gitops-ecommerce-eks/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+[![Validate](https://github.com/bukx/gitops-ecommerce-eks/actions/workflows/validate.yml/badge.svg?branch=main&event=push)](https://github.com/bukx/gitops-ecommerce-eks/actions/workflows/validate.yml?query=branch%3Amain+event%3Apush)
+
 Production-style microservices platform deployed on Amazon EKS with Terraform, Helm, Argo CD, Istio, and GitHub Actions. The repo models how a platform team could run GitOps-driven application delivery, service mesh traffic management, and cross-region e-commerce infrastructure from a single codebase.
 
 ![Architecture Diagram](docs/architecture.png)
